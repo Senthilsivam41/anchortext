@@ -10,6 +10,8 @@ Callers send a 2D image. The service returns engineering text annotations, holds
 
 `make demo` runs the test suite. It does not call S3 or download a model.
 
+Offline Sculta drawings and the evaluation CLI live in [eval/](eval/README.md).
+
 ## Setup
 
 See [docs/quickstart.md](docs/quickstart.md).
@@ -27,6 +29,7 @@ make dev
 | `make dev` | API on `127.0.0.1:8000` |
 | `make demo` | Deterministic test run |
 | `make check` | Same test gate used before a change is called done |
+| `make eval` | Offline Sculta sample eval with the ground-truth engine |
 
 ## Architecture
 

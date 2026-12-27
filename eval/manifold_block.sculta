@@ -1,0 +1,11 @@
+# Hydraulic manifold block with intersecting passages, dimensions in mm
+units("mm")
+length = 150
+width = 80
+height = 50
+main_d = 16
+port_d = 10
+manifold = box(length, width, height)
+  | cut(cyl(main_d/2, length + 4, segs=48, axis="x"))
+  | cut(cyl(port_d/2, height/2 + 4, segs=48), at=[(-48,0,height/4 + 2),(0,0,height/4 + 2),(48,0,height/4 + 2)])
+  | cut(cyl(3.5, height + 4), at=[(-60,-28,0),(-60,28,0),(60,-28,0),(60,28,0)])

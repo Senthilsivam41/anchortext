@@ -1,0 +1,232 @@
+[
+  {
+    "id": "ref-001",
+    "text": "Ø 40",
+    "text_class": "dimension"
+  },
+  {
+    "id": "ref-002",
+    "text": "± 0.10",
+    "text_class": "tolerance"
+  },
+  {
+    "id": "ref-003",
+    "text": "H7",
+    "text_class": "tolerance"
+  },
+  {
+    "id": "ref-004",
+    "text": "M10 × 1.5",
+    "text_class": "thread_callout"
+  },
+  {
+    "id": "ref-005",
+    "text": "RA 1.6",
+    "text_class": "surface_finish"
+  },
+  {
+    "id": "ref-006",
+    "text": "DEBURR ALL EDGES",
+    "text_class": "note"
+  },
+  {
+    "id": "ref-007",
+    "text": "FLANGE-1001",
+    "text_class": "part_tag"
+  },
+  {
+    "id": "ref-008",
+    "text": "REV A",
+    "text_class": "revision"
+  },
+  {
+    "id": "ref-009",
+    "text": "SCALE 1:1",
+    "text_class": "sheet_metadata"
+  },
+  {
+    "id": "ref-010",
+    "text": "SHEET 1 OF 4",
+    "text_class": "sheet_metadata"
+  },
+  {
+    "id": "ref-011",
+    "text": "120",
+    "text_class": "dimension"
+  },
+  {
+    "id": "ref-012",
+    "text": "12",
+    "text_class": "dimension"
+  },
+  {
+    "id": "ref-013",
+    "text": "Ø 9",
+    "text_class": "dimension"
+  },
+  {
+    "id": "ref-014",
+    "text": "± 0.20",
+    "text_class": "tolerance"
+  },
+  {
+    "id": "ref-015",
+    "text": "M8 × 1.25",
+    "text_class": "thread_callout"
+  },
+  {
+    "id": "ref-016",
+    "text": "RZ 6.3",
+    "text_class": "surface_finish"
+  },
+  {
+    "id": "ref-017",
+    "text": "+0.10/-0.05",
+    "text_class": "tolerance"
+  },
+  {
+    "id": "ref-018",
+    "text": "BREAK SHARP EDGES",
+    "text_class": "note"
+  },
+  {
+    "id": "ref-019",
+    "text": "BRACKET-2001",
+    "text_class": "part_tag"
+  },
+  {
+    "id": "ref-020",
+    "text": "REV B",
+    "text_class": "revision"
+  },
+  {
+    "id": "ref-021",
+    "text": "SCALE 1:2",
+    "text_class": "sheet_metadata"
+  },
+  {
+    "id": "ref-022",
+    "text": "SHEET 2 OF 4",
+    "text_class": "sheet_metadata"
+  },
+  {
+    "id": "ref-023",
+    "text": "100",
+    "text_class": "dimension"
+  },
+  {
+    "id": "ref-024",
+    "text": "80",
+    "text_class": "dimension"
+  },
+  {
+    "id": "ref-025",
+    "text": "60",
+    "text_class": "dimension"
+  },
+  {
+    "id": "ref-026",
+    "text": "Ø 42",
+    "text_class": "dimension"
+  },
+  {
+    "id": "ref-027",
+    "text": "± 0.05",
+    "text_class": "tolerance"
+  },
+  {
+    "id": "ref-028",
+    "text": "M12 × 1.75",
+    "text_class": "thread_callout"
+  },
+  {
+    "id": "ref-029",
+    "text": "RA 0.8",
+    "text_class": "surface_finish"
+  },
+  {
+    "id": "ref-030",
+    "text": "+0.20/-0.10",
+    "text_class": "tolerance"
+  },
+  {
+    "id": "ref-031",
+    "text": "REMOVE ALL BURRS",
+    "text_class": "note"
+  },
+  {
+    "id": "ref-032",
+    "text": "HOUSING-3001",
+    "text_class": "part_tag"
+  },
+  {
+    "id": "ref-033",
+    "text": "REV C",
+    "text_class": "revision"
+  },
+  {
+    "id": "ref-034",
+    "text": "SHEET 3 OF 4",
+    "text_class": "sheet_metadata"
+  },
+  {
+    "id": "ref-035",
+    "text": "140",
+    "text_class": "dimension"
+  },
+  {
+    "id": "ref-036",
+    "text": "84",
+    "text_class": "dimension"
+  },
+  {
+    "id": "ref-037",
+    "text": "Ø 16",
+    "text_class": "dimension"
+  },
+  {
+    "id": "ref-038",
+    "text": "± 0.25",
+    "text_class": "tolerance"
+  },
+  {
+    "id": "ref-039",
+    "text": "M16 × 2",
+    "text_class": "thread_callout"
+  },
+  {
+    "id": "ref-040",
+    "text": "RA 3.2",
+    "text_class": "surface_finish"
+  },
+  {
+    "id": "ref-042",
+    "text": "CLEAN INTERNAL PORTS",
+    "text_class": "note"
+  },
+  {
+    "id": "ref-043",
+    "text": "MANIFOLD-4001",
+    "text_class": "part_tag"
+  },
+  {
+    "id": "ref-044",
+    "text": "REV D",
+    "text_class": "revision"
+  },
+  {
+    "id": "ref-045",
+    "text": "SHEET 4 OF 4",
+    "text_class": "sheet_metadata"
+  },
+  {
+    "id": "ref-046",
+    "text": "150",
+    "text_class": "dimension"
+  },
+  {
+    "id": "ref-047",
+    "text": "50",
+    "text_class": "dimension"
+  }
+]

@@ -1,0 +1,10 @@
+# L-shaped mounting bracket, dimensions in mm
+units("mm")
+length = 100
+height = 80
+thickness = 10
+width = 60
+hole_d = 9
+bracket = extrude2d([(0,0),(length,0),(length,thickness),(thickness,thickness),(thickness,height),(0,height)], -width/2, width/2, plane="xz")
+  | cut(cyl(hole_d/2, thickness + 4, axis="z"), at=[(45,0,thickness/2),(78,0,thickness/2)])
+  | cut(cyl(hole_d/2, thickness + 4, axis="x"), at=[(thickness/2,0,55)])

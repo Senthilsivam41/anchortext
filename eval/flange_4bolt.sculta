@@ -1,0 +1,10 @@
+# Four-bolt flange, dimensions in mm
+units("mm")
+outer_d = 120
+thickness = 12
+bore_d = 40
+bolt_d = 11
+bolt_offset = 32
+flange = cyl(outer_d / 2, thickness, segs=64)
+  | cut(cyl(bore_d / 2, thickness + 4))
+  | cut(cyl(bolt_d / 2, thickness + 4), at=[(-bolt_offset,-bolt_offset,0), (-bolt_offset,bolt_offset,0), (bolt_offset,-bolt_offset,0), (bolt_offset,bolt_offset,0)])
