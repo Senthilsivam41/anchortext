@@ -1,0 +1,2324 @@
+{
+  "schema_version": 1,
+  "reference_source": "reference_source.json",
+  "coordinate_system": "Pixels in the final PNG; origin top-left; bbox = [x1, y1, x2, y2].",
+  "rotation_convention": "Degrees counterclockwise as displayed. AnchorText's oriented ensemble instead reports its corrective recognition rotation.",
+  "verification": "Expected labels are synthetic ground truth; live PaddleOCR has not been run. RZ 12.5 is omitted from the reference source to probe unmatched text.",
+  "samples": [
+    {
+      "image": "sample_01_flange_standard.png",
+      "width": 1200,
+      "height": 900,
+      "source_script": "flange_4bolt.sculta",
+      "source_svg": "flange_4bolt.svg",
+      "description": "Clean four-bolt flange; small image with horizontal text only.",
+      "expected_work_level": "standard",
+      "expected_review": true,
+      "degradation": null,
+      "regions": [
+        {
+          "id": "flange_4bolt-r01",
+          "text_raw": "120",
+          "text_normalized": "120",
+          "text_class": "dimension",
+          "rotation_degrees": 0,
+          "bbox": [
+            354,
+            391,
+            404,
+            411
+          ],
+          "polygon": [
+            [
+              354.5,
+              391.5
+            ],
+            [
+              403.5,
+              391.5
+            ],
+            [
+              403.5,
+              410.5
+            ],
+            [
+              354.5,
+              410.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "sculta_dimension",
+          "sculta_text": "120.000 mm",
+          "view": "TOP (X-Y)",
+          "expected_matched_ref": {
+            "id": "ref-011",
+            "text": "120",
+            "text_class": "dimension"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "flange_4bolt-r02",
+          "text_raw": "120",
+          "text_normalized": "120",
+          "text_class": "dimension",
+          "rotation_degrees": 0,
+          "bbox": [
+            568,
+            191,
+            617,
+            210
+          ],
+          "polygon": [
+            [
+              568.0,
+              191.0
+            ],
+            [
+              617.0,
+              191.0
+            ],
+            [
+              617.0,
+              210.0
+            ],
+            [
+              568.0,
+              210.0
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "sculta_dimension",
+          "sculta_text": "120.000 mm",
+          "view": "TOP (X-Y)",
+          "expected_matched_ref": {
+            "id": "ref-011",
+            "text": "120",
+            "text_class": "dimension"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "flange_4bolt-r03",
+          "text_raw": "120",
+          "text_normalized": "120",
+          "text_class": "dimension",
+          "rotation_degrees": 0,
+          "bbox": [
+            153,
+            630,
+            203,
+            649
+          ],
+          "polygon": [
+            [
+              153.5,
+              630.0
+            ],
+            [
+              202.5,
+              630.0
+            ],
+            [
+              202.5,
+              649.0
+            ],
+            [
+              153.5,
+              649.0
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "sculta_dimension",
+          "sculta_text": "120.000 mm",
+          "view": "FRONT (X-Z)",
+          "expected_matched_ref": {
+            "id": "ref-011",
+            "text": "120",
+            "text_class": "dimension"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "flange_4bolt-r04",
+          "text_raw": "12",
+          "text_normalized": "12",
+          "text_class": "dimension",
+          "rotation_degrees": 0,
+          "bbox": [
+            354,
+            578,
+            385,
+            597
+          ],
+          "polygon": [
+            [
+              354.0,
+              578.0
+            ],
+            [
+              384.5,
+              578.0
+            ],
+            [
+              384.5,
+              596.5
+            ],
+            [
+              354.0,
+              596.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "sculta_dimension",
+          "sculta_text": "12.000 mm",
+          "view": "FRONT (X-Z)",
+          "expected_matched_ref": {
+            "id": "ref-012",
+            "text": "12",
+            "text_class": "dimension"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "flange_4bolt-r05",
+          "text_raw": "Ø 40",
+          "text_normalized": "Ø 40",
+          "text_class": "dimension",
+          "rotation_degrees": 0,
+          "bbox": [
+            962,
+            92,
+            1038,
+            118
+          ],
+          "polygon": [
+            [
+              962.0,
+              92.5
+            ],
+            [
+              1038.0,
+              92.5
+            ],
+            [
+              1038.0,
+              117.5
+            ],
+            [
+              962.0,
+              117.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-001",
+            "text": "Ø 40",
+            "text_class": "dimension"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "flange_4bolt-r06",
+          "text_raw": "± 0.10",
+          "text_normalized": "± 0.10",
+          "text_class": "tolerance",
+          "rotation_degrees": 0,
+          "bbox": [
+            947,
+            213,
+            1053,
+            237
+          ],
+          "polygon": [
+            [
+              947.5,
+              213.5
+            ],
+            [
+              1052.5,
+              213.5
+            ],
+            [
+              1052.5,
+              236.5
+            ],
+            [
+              947.5,
+              236.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-002",
+            "text": "± 0.10",
+            "text_class": "tolerance"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "flange_4bolt-r07",
+          "text_raw": "H7",
+          "text_normalized": "H7",
+          "text_class": "tolerance",
+          "rotation_degrees": 0,
+          "bbox": [
+            979,
+            334,
+            1021,
+            356
+          ],
+          "polygon": [
+            [
+              979.5,
+              334.0
+            ],
+            [
+              1020.5,
+              334.0
+            ],
+            [
+              1020.5,
+              356.0
+            ],
+            [
+              979.5,
+              356.0
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-003",
+            "text": "H7",
+            "text_class": "tolerance"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "flange_4bolt-r08",
+          "text_raw": "M10x1.5",
+          "text_normalized": "M10 × 1.5",
+          "text_class": "thread_callout",
+          "rotation_degrees": 0,
+          "bbox": [
+            930,
+            453,
+            1070,
+            477
+          ],
+          "polygon": [
+            [
+              930.0,
+              453.5
+            ],
+            [
+              1069.5,
+              453.5
+            ],
+            [
+              1069.5,
+              476.5
+            ],
+            [
+              930.0,
+              476.5
+            ]
+          ],
+          "domain_validation_score": 0.9,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-004",
+            "text": "M10 × 1.5",
+            "text_class": "thread_callout"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "flange_4bolt-r09",
+          "text_raw": "Ra 1.6",
+          "text_normalized": "RA 1.6",
+          "text_class": "surface_finish",
+          "rotation_degrees": 0,
+          "bbox": [
+            948,
+            573,
+            1052,
+            597
+          ],
+          "polygon": [
+            [
+              948.5,
+              573.5
+            ],
+            [
+              1051.5,
+              573.5
+            ],
+            [
+              1051.5,
+              596.5
+            ],
+            [
+              948.5,
+              596.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-005",
+            "text": "RA 1.6",
+            "text_class": "surface_finish"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "flange_4bolt-r10",
+          "text_raw": "DEBURR ALL EDGES",
+          "text_normalized": "DEBURR ALL EDGES",
+          "text_class": "note",
+          "rotation_degrees": 0,
+          "bbox": [
+            874,
+            696,
+            1126,
+            714
+          ],
+          "polygon": [
+            [
+              874.0,
+              696.0
+            ],
+            [
+              1126.0,
+              696.0
+            ],
+            [
+              1126.0,
+              713.5
+            ],
+            [
+              874.0,
+              713.5
+            ]
+          ],
+          "domain_validation_score": 0.4,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-006",
+            "text": "DEBURR ALL EDGES",
+            "text_class": "note"
+          },
+          "expected_release_state": "held",
+          "review_reason": "Notes have domain validation score 0.4, below the 0.6 release threshold."
+        },
+        {
+          "id": "flange_4bolt-r11",
+          "text_raw": "FLANGE-1001",
+          "text_normalized": "FLANGE-1001",
+          "text_class": "part_tag",
+          "rotation_degrees": 0,
+          "bbox": [
+            83,
+            826,
+            293,
+            848
+          ],
+          "polygon": [
+            [
+              83.0,
+              826.0
+            ],
+            [
+              293.0,
+              826.0
+            ],
+            [
+              293.0,
+              847.5
+            ],
+            [
+              83.0,
+              847.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-007",
+            "text": "FLANGE-1001",
+            "text_class": "part_tag"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "flange_4bolt-r12",
+          "text_raw": "REV A",
+          "text_normalized": "REV A",
+          "text_class": "revision",
+          "rotation_degrees": 0,
+          "bbox": [
+            424,
+            827,
+            516,
+            848
+          ],
+          "polygon": [
+            [
+              424.0,
+              827.0
+            ],
+            [
+              515.5,
+              827.0
+            ],
+            [
+              515.5,
+              847.5
+            ],
+            [
+              424.0,
+              847.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-008",
+            "text": "REV A",
+            "text_class": "revision"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "flange_4bolt-r13",
+          "text_raw": "SCALE 1:1",
+          "text_normalized": "SCALE 1:1",
+          "text_class": "sheet_metadata",
+          "rotation_degrees": 0,
+          "bbox": [
+            637,
+            826,
+            793,
+            848
+          ],
+          "polygon": [
+            [
+              637.0,
+              826.0
+            ],
+            [
+              793.0,
+              826.0
+            ],
+            [
+              793.0,
+              847.5
+            ],
+            [
+              637.0,
+              847.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-009",
+            "text": "SCALE 1:1",
+            "text_class": "sheet_metadata"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "flange_4bolt-r14",
+          "text_raw": "SHEET 1 OF 4",
+          "text_normalized": "SHEET 1 OF 4",
+          "text_class": "sheet_metadata",
+          "rotation_degrees": 0,
+          "bbox": [
+            912,
+            826,
+            1122,
+            848
+          ],
+          "polygon": [
+            [
+              912.5,
+              826.0
+            ],
+            [
+              1121.5,
+              826.0
+            ],
+            [
+              1121.5,
+              847.5
+            ],
+            [
+              912.5,
+              847.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-010",
+            "text": "SHEET 1 OF 4",
+            "text_class": "sheet_metadata"
+          },
+          "expected_release_state": "released"
+        }
+      ]
+    },
+    {
+      "image": "sample_02_bracket_oriented_tilt.png",
+      "width": 1200,
+      "height": 900,
+      "source_script": "l_bracket.sculta",
+      "source_svg": "l_bracket.svg",
+      "description": "L-bracket; small image with 30, -45 and 90 degree callouts.",
+      "expected_work_level": "oriented",
+      "expected_review": true,
+      "degradation": null,
+      "regions": [
+        {
+          "id": "l_bracket-r01",
+          "text_raw": "100",
+          "text_normalized": "100",
+          "text_class": "dimension",
+          "rotation_degrees": 0,
+          "bbox": [
+            369,
+            391,
+            419,
+            411
+          ],
+          "polygon": [
+            [
+              369.5,
+              391.5
+            ],
+            [
+              418.5,
+              391.5
+            ],
+            [
+              418.5,
+              410.5
+            ],
+            [
+              369.5,
+              410.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "sculta_dimension",
+          "sculta_text": "100.000 mm",
+          "view": "FRONT (X-Z)",
+          "expected_matched_ref": {
+            "id": "ref-023",
+            "text": "100",
+            "text_class": "dimension"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "l_bracket-r02",
+          "text_raw": "80",
+          "text_normalized": "80",
+          "text_class": "dimension",
+          "rotation_degrees": 90,
+          "bbox": [
+            627,
+            184,
+            647,
+            217
+          ],
+          "polygon": [
+            [
+              627.5,
+              216.5
+            ],
+            [
+              627.5,
+              184.0
+            ],
+            [
+              646.5,
+              184.0
+            ],
+            [
+              646.5,
+              216.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "sculta_dimension",
+          "sculta_text": "80.000 mm",
+          "view": "FRONT (X-Z)",
+          "expected_matched_ref": {
+            "id": "ref-024",
+            "text": "80",
+            "text_class": "dimension"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "l_bracket-r03",
+          "text_raw": "100",
+          "text_normalized": "100",
+          "text_class": "dimension",
+          "rotation_degrees": 0,
+          "bbox": [
+            168,
+            709,
+            218,
+            728
+          ],
+          "polygon": [
+            [
+              168.5,
+              709.0
+            ],
+            [
+              217.5,
+              709.0
+            ],
+            [
+              217.5,
+              728.0
+            ],
+            [
+              168.5,
+              728.0
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "sculta_dimension",
+          "sculta_text": "100.000 mm",
+          "view": "TOP (X-Y)",
+          "expected_matched_ref": {
+            "id": "ref-023",
+            "text": "100",
+            "text_class": "dimension"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "l_bracket-r04",
+          "text_raw": "60",
+          "text_normalized": "60",
+          "text_class": "dimension",
+          "rotation_degrees": 90,
+          "bbox": [
+            378,
+            571,
+            398,
+            604
+          ],
+          "polygon": [
+            [
+              378.5,
+              603.5
+            ],
+            [
+              378.5,
+              571.0
+            ],
+            [
+              397.5,
+              571.0
+            ],
+            [
+              397.5,
+              603.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "sculta_dimension",
+          "sculta_text": "60.000 mm",
+          "view": "TOP (X-Y)",
+          "expected_matched_ref": {
+            "id": "ref-025",
+            "text": "60",
+            "text_class": "dimension"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "l_bracket-r05",
+          "text_raw": "Ø 9",
+          "text_normalized": "Ø 9",
+          "text_class": "dimension",
+          "rotation_degrees": 0,
+          "bbox": [
+            973,
+            82,
+            1028,
+            108
+          ],
+          "polygon": [
+            [
+              973.0,
+              82.5
+            ],
+            [
+              1027.5,
+              82.5
+            ],
+            [
+              1027.5,
+              107.5
+            ],
+            [
+              973.0,
+              107.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-013",
+            "text": "Ø 9",
+            "text_class": "dimension"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "l_bracket-r06",
+          "text_raw": "± 0.20",
+          "text_normalized": "± 0.20",
+          "text_class": "tolerance",
+          "rotation_degrees": 30,
+          "bbox": [
+            953,
+            181,
+            1048,
+            251
+          ],
+          "polygon": [
+            [
+              948.78,
+              231.29
+            ],
+            [
+              1039.72,
+              178.79
+            ],
+            [
+              1051.22,
+              198.71
+            ],
+            [
+              960.28,
+              251.21
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-014",
+            "text": "± 0.20",
+            "text_class": "tolerance"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "l_bracket-r07",
+          "text_raw": "M8x1.25",
+          "text_normalized": "M8 × 1.25",
+          "text_class": "thread_callout",
+          "rotation_degrees": -45,
+          "bbox": [
+            942,
+            293,
+            1056,
+            406
+          ],
+          "polygon": [
+            [
+              958.56,
+              292.55
+            ],
+            [
+              1057.2,
+              391.19
+            ],
+            [
+              1040.94,
+              407.45
+            ],
+            [
+              942.3,
+              308.81
+            ]
+          ],
+          "domain_validation_score": 0.9,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-015",
+            "text": "M8 × 1.25",
+            "text_class": "thread_callout"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "l_bracket-r08",
+          "text_raw": "Rz 6.3",
+          "text_normalized": "RZ 6.3",
+          "text_class": "surface_finish",
+          "rotation_degrees": 30,
+          "bbox": [
+            876,
+            531,
+            973,
+            600
+          ],
+          "polygon": [
+            [
+              876.42,
+              579.92
+            ],
+            [
+              962.58,
+              530.17
+            ],
+            [
+              974.08,
+              550.08
+            ],
+            [
+              887.92,
+              599.83
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-016",
+            "text": "RZ 6.3",
+            "text_class": "surface_finish"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "l_bracket-r09",
+          "text_raw": "+0.10/-0.05",
+          "text_normalized": "+0.10/-0.05",
+          "text_class": "tolerance",
+          "rotation_degrees": 90,
+          "bbox": [
+            1087,
+            469,
+            1113,
+            661
+          ],
+          "polygon": [
+            [
+              1087.5,
+              660.5
+            ],
+            [
+              1087.5,
+              469.0
+            ],
+            [
+              1112.5,
+              469.0
+            ],
+            [
+              1112.5,
+              660.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-017",
+            "text": "+0.10/-0.05",
+            "text_class": "tolerance"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "l_bracket-r10",
+          "text_raw": "BREAK SHARP EDGES",
+          "text_normalized": "BREAK SHARP EDGES",
+          "text_class": "note",
+          "rotation_degrees": 0,
+          "bbox": [
+            863,
+            726,
+            1137,
+            744
+          ],
+          "polygon": [
+            [
+              863.5,
+              726.0
+            ],
+            [
+              1136.5,
+              726.0
+            ],
+            [
+              1136.5,
+              743.5
+            ],
+            [
+              863.5,
+              743.5
+            ]
+          ],
+          "domain_validation_score": 0.4,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-018",
+            "text": "BREAK SHARP EDGES",
+            "text_class": "note"
+          },
+          "expected_release_state": "held",
+          "review_reason": "Notes have domain validation score 0.4, below the 0.6 release threshold."
+        },
+        {
+          "id": "l_bracket-r11",
+          "text_raw": "BRACKET-2001",
+          "text_normalized": "BRACKET-2001",
+          "text_class": "part_tag",
+          "rotation_degrees": 0,
+          "bbox": [
+            75,
+            826,
+            302,
+            848
+          ],
+          "polygon": [
+            [
+              75.0,
+              826.0
+            ],
+            [
+              301.5,
+              826.0
+            ],
+            [
+              301.5,
+              847.5
+            ],
+            [
+              75.0,
+              847.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-019",
+            "text": "BRACKET-2001",
+            "text_class": "part_tag"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "l_bracket-r12",
+          "text_raw": "rev b",
+          "text_normalized": "REV B",
+          "text_class": "revision",
+          "rotation_degrees": 0,
+          "bbox": [
+            431,
+            826,
+            509,
+            848
+          ],
+          "polygon": [
+            [
+              431.0,
+              826.0
+            ],
+            [
+              509.0,
+              826.0
+            ],
+            [
+              509.0,
+              848.0
+            ],
+            [
+              431.0,
+              848.0
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-020",
+            "text": "REV B",
+            "text_class": "revision"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "l_bracket-r13",
+          "text_raw": "SCALE 1:2",
+          "text_normalized": "SCALE 1:2",
+          "text_class": "sheet_metadata",
+          "rotation_degrees": 0,
+          "bbox": [
+            637,
+            826,
+            793,
+            848
+          ],
+          "polygon": [
+            [
+              637.0,
+              826.0
+            ],
+            [
+              792.5,
+              826.0
+            ],
+            [
+              792.5,
+              847.5
+            ],
+            [
+              637.0,
+              847.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-021",
+            "text": "SCALE 1:2",
+            "text_class": "sheet_metadata"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "l_bracket-r14",
+          "text_raw": "SHEET 2 OF 4",
+          "text_normalized": "SHEET 2 OF 4",
+          "text_class": "sheet_metadata",
+          "rotation_degrees": 0,
+          "bbox": [
+            912,
+            826,
+            1122,
+            848
+          ],
+          "polygon": [
+            [
+              912.5,
+              826.0
+            ],
+            [
+              1121.5,
+              826.0
+            ],
+            [
+              1121.5,
+              847.5
+            ],
+            [
+              912.5,
+              847.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-022",
+            "text": "SHEET 2 OF 4",
+            "text_class": "sheet_metadata"
+          },
+          "expected_release_state": "released"
+        }
+      ]
+    },
+    {
+      "image": "sample_03_housing_oriented_hires.png",
+      "width": 1800,
+      "height": 1350,
+      "source_script": "bearing_housing.sculta",
+      "source_svg": "bearing_housing.svg",
+      "description": "High-resolution bearing housing with mixed orthogonal orientations.",
+      "expected_work_level": "oriented",
+      "expected_review": true,
+      "degradation": null,
+      "regions": [
+        {
+          "id": "bearing_housing-r01",
+          "text_raw": "140",
+          "text_normalized": "140",
+          "text_class": "dimension",
+          "rotation_degrees": 0,
+          "bbox": [
+            555,
+            587,
+            628,
+            616
+          ],
+          "polygon": [
+            [
+              555.0,
+              587.0
+            ],
+            [
+              627.5,
+              587.0
+            ],
+            [
+              627.5,
+              615.5
+            ],
+            [
+              555.0,
+              615.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "sculta_dimension",
+          "sculta_text": "140.000 mm",
+          "view": "FRONT (X-Z)",
+          "expected_matched_ref": {
+            "id": "ref-035",
+            "text": "140",
+            "text_class": "dimension"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "bearing_housing-r02",
+          "text_raw": "84",
+          "text_normalized": "84",
+          "text_class": "dimension",
+          "rotation_degrees": 90,
+          "bbox": [
+            1043,
+            276,
+            1072,
+            325
+          ],
+          "polygon": [
+            [
+              1043.0,
+              325.0
+            ],
+            [
+              1043.0,
+              276.5
+            ],
+            [
+              1071.5,
+              276.5
+            ],
+            [
+              1071.5,
+              325.0
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "sculta_dimension",
+          "sculta_text": "84.000 mm",
+          "view": "FRONT (X-Z)",
+          "expected_matched_ref": {
+            "id": "ref-036",
+            "text": "84",
+            "text_class": "dimension"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "bearing_housing-r03",
+          "text_raw": "140",
+          "text_normalized": "140",
+          "text_class": "dimension",
+          "rotation_degrees": 0,
+          "bbox": [
+            253,
+            1023,
+            326,
+            1052
+          ],
+          "polygon": [
+            [
+              253.0,
+              1023.5
+            ],
+            [
+              325.5,
+              1023.5
+            ],
+            [
+              325.5,
+              1052.0
+            ],
+            [
+              253.0,
+              1052.0
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "sculta_dimension",
+          "sculta_text": "140.000 mm",
+          "view": "TOP (X-Y)",
+          "expected_matched_ref": {
+            "id": "ref-035",
+            "text": "140",
+            "text_class": "dimension"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "bearing_housing-r04",
+          "text_raw": "60",
+          "text_normalized": "60",
+          "text_class": "dimension",
+          "rotation_degrees": 90,
+          "bbox": [
+            568,
+            857,
+            597,
+            906
+          ],
+          "polygon": [
+            [
+              568.0,
+              905.5
+            ],
+            [
+              568.0,
+              857.0
+            ],
+            [
+              596.5,
+              857.0
+            ],
+            [
+              596.5,
+              905.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "sculta_dimension",
+          "sculta_text": "60.000 mm",
+          "view": "TOP (X-Y)",
+          "expected_matched_ref": {
+            "id": "ref-025",
+            "text": "60",
+            "text_class": "dimension"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "bearing_housing-r05",
+          "text_raw": "Ø 42",
+          "text_normalized": "Ø 42",
+          "text_class": "dimension",
+          "rotation_degrees": 0,
+          "bbox": [
+            1444,
+            117,
+            1556,
+            154
+          ],
+          "polygon": [
+            [
+              1444.0,
+              117.0
+            ],
+            [
+              1555.5,
+              117.0
+            ],
+            [
+              1555.5,
+              153.5
+            ],
+            [
+              1444.0,
+              153.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-026",
+            "text": "Ø 42",
+            "text_class": "dimension"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "bearing_housing-r06",
+          "text_raw": "H7",
+          "text_normalized": "H7",
+          "text_class": "tolerance",
+          "rotation_degrees": 90,
+          "bbox": [
+            1348,
+            359,
+            1382,
+            421
+          ],
+          "polygon": [
+            [
+              1348.5,
+              420.5
+            ],
+            [
+              1348.5,
+              359.0
+            ],
+            [
+              1381.5,
+              359.0
+            ],
+            [
+              1381.5,
+              420.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-003",
+            "text": "H7",
+            "text_class": "tolerance"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "bearing_housing-r07",
+          "text_raw": "± 0.05",
+          "text_normalized": "± 0.05",
+          "text_class": "tolerance",
+          "rotation_degrees": 270,
+          "bbox": [
+            1603,
+            311,
+            1637,
+            469
+          ],
+          "polygon": [
+            [
+              1637.0,
+              311.5
+            ],
+            [
+              1637.0,
+              468.5
+            ],
+            [
+              1603.0,
+              468.5
+            ],
+            [
+              1603.0,
+              311.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-027",
+            "text": "± 0.05",
+            "text_class": "tolerance"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "bearing_housing-r08",
+          "text_raw": "M12x1.75",
+          "text_normalized": "M12 × 1.75",
+          "text_class": "thread_callout",
+          "rotation_degrees": 180,
+          "bbox": [
+            1380,
+            620,
+            1621,
+            655
+          ],
+          "polygon": [
+            [
+              1620.5,
+              654.5
+            ],
+            [
+              1380.0,
+              654.5
+            ],
+            [
+              1380.0,
+              620.5
+            ],
+            [
+              1620.5,
+              620.5
+            ]
+          ],
+          "domain_validation_score": 0.9,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-028",
+            "text": "M12 × 1.75",
+            "text_class": "thread_callout"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "bearing_housing-r09",
+          "text_raw": "Ra 0.8",
+          "text_normalized": "RA 0.8",
+          "text_class": "surface_finish",
+          "rotation_degrees": 0,
+          "bbox": [
+            1423,
+            785,
+            1577,
+            820
+          ],
+          "polygon": [
+            [
+              1423.0,
+              785.5
+            ],
+            [
+              1577.0,
+              785.5
+            ],
+            [
+              1577.0,
+              819.5
+            ],
+            [
+              1423.0,
+              819.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-029",
+            "text": "RA 0.8",
+            "text_class": "surface_finish"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "bearing_housing-r10",
+          "text_raw": "+0.20/-0.10",
+          "text_normalized": "+0.20/-0.10",
+          "text_class": "tolerance",
+          "rotation_degrees": 180,
+          "bbox": [
+            1356,
+            941,
+            1645,
+            979
+          ],
+          "polygon": [
+            [
+              1644.5,
+              978.5
+            ],
+            [
+              1356.0,
+              978.5
+            ],
+            [
+              1356.0,
+              941.0
+            ],
+            [
+              1644.5,
+              941.0
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-030",
+            "text": "+0.20/-0.10",
+            "text_class": "tolerance"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "bearing_housing-r11",
+          "text_raw": "REMOVE ALL BURRS",
+          "text_normalized": "REMOVE ALL BURRS",
+          "text_class": "note",
+          "rotation_degrees": 0,
+          "bbox": [
+            1307,
+            1097,
+            1693,
+            1123
+          ],
+          "polygon": [
+            [
+              1307.5,
+              1097.0
+            ],
+            [
+              1692.5,
+              1097.0
+            ],
+            [
+              1692.5,
+              1123.0
+            ],
+            [
+              1307.5,
+              1123.0
+            ]
+          ],
+          "domain_validation_score": 0.4,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-031",
+            "text": "REMOVE ALL BURRS",
+            "text_class": "note"
+          },
+          "expected_release_state": "held",
+          "review_reason": "Notes have domain validation score 0.4, below the 0.6 release threshold."
+        },
+        {
+          "id": "bearing_housing-r12",
+          "text_raw": "HOUSING-3001",
+          "text_normalized": "HOUSING-3001",
+          "text_class": "part_tag",
+          "rotation_degrees": 0,
+          "bbox": [
+            108,
+            1240,
+            457,
+            1272
+          ],
+          "polygon": [
+            [
+              108.0,
+              1240.0
+            ],
+            [
+              456.5,
+              1240.0
+            ],
+            [
+              456.5,
+              1271.5
+            ],
+            [
+              108.0,
+              1271.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-032",
+            "text": "HOUSING-3001",
+            "text_class": "part_tag"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "bearing_housing-r13",
+          "text_raw": "REV C",
+          "text_normalized": "REV C",
+          "text_class": "revision",
+          "rotation_degrees": 0,
+          "bbox": [
+            638,
+            1240,
+            772,
+            1272
+          ],
+          "polygon": [
+            [
+              638.5,
+              1240.0
+            ],
+            [
+              771.5,
+              1240.0
+            ],
+            [
+              771.5,
+              1271.5
+            ],
+            [
+              638.5,
+              1271.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-033",
+            "text": "REV C",
+            "text_class": "revision"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "bearing_housing-r14",
+          "text_raw": "SCALE 1:1",
+          "text_normalized": "SCALE 1:1",
+          "text_class": "sheet_metadata",
+          "rotation_degrees": 0,
+          "bbox": [
+            956,
+            1240,
+            1189,
+            1272
+          ],
+          "polygon": [
+            [
+              956.0,
+              1240.0
+            ],
+            [
+              1189.0,
+              1240.0
+            ],
+            [
+              1189.0,
+              1271.5
+            ],
+            [
+              956.0,
+              1271.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-009",
+            "text": "SCALE 1:1",
+            "text_class": "sheet_metadata"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "bearing_housing-r15",
+          "text_raw": "SHEET 3 OF 4",
+          "text_normalized": "SHEET 3 OF 4",
+          "text_class": "sheet_metadata",
+          "rotation_degrees": 0,
+          "bbox": [
+            1369,
+            1240,
+            1683,
+            1272
+          ],
+          "polygon": [
+            [
+              1369.0,
+              1240.0
+            ],
+            [
+              1682.5,
+              1240.0
+            ],
+            [
+              1682.5,
+              1271.5
+            ],
+            [
+              1369.0,
+              1271.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-034",
+            "text": "SHEET 3 OF 4",
+            "text_class": "sheet_metadata"
+          },
+          "expected_release_state": "released"
+        }
+      ]
+    },
+    {
+      "image": "sample_04_manifold_noisy_review.png",
+      "width": 1200,
+      "height": 900,
+      "source_script": "manifold_block.sculta",
+      "source_svg": "manifold_block.svg",
+      "description": "Scanned manifold drawing with blur, speckle noise and a faint note.",
+      "expected_work_level": "standard",
+      "expected_review": true,
+      "degradation": {
+        "gaussian_blur_radius": 0.75,
+        "noise_sigma": 5.0,
+        "speckle_fraction": 0.006,
+        "contrast_reduced": true,
+        "seed": 2026
+      },
+      "regions": [
+        {
+          "id": "manifold_block-r01",
+          "text_raw": "150",
+          "text_normalized": "150",
+          "text_class": "dimension",
+          "rotation_degrees": 0,
+          "bbox": [
+            354,
+            391,
+            404,
+            411
+          ],
+          "polygon": [
+            [
+              354.5,
+              391.5
+            ],
+            [
+              403.5,
+              391.5
+            ],
+            [
+              403.5,
+              410.5
+            ],
+            [
+              354.5,
+              410.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "sculta_dimension",
+          "sculta_text": "150.000 mm",
+          "view": "TOP (X-Y)",
+          "expected_matched_ref": {
+            "id": "ref-046",
+            "text": "150",
+            "text_class": "dimension"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "manifold_block-r02",
+          "text_raw": "80",
+          "text_normalized": "80",
+          "text_class": "dimension",
+          "rotation_degrees": 0,
+          "bbox": [
+            718,
+            191,
+            751,
+            210
+          ],
+          "polygon": [
+            [
+              718.5,
+              191.0
+            ],
+            [
+              751.0,
+              191.0
+            ],
+            [
+              751.0,
+              210.0
+            ],
+            [
+              718.5,
+              210.0
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "sculta_dimension",
+          "sculta_text": "80.000 mm",
+          "view": "TOP (X-Y)",
+          "expected_matched_ref": {
+            "id": "ref-024",
+            "text": "80",
+            "text_class": "dimension"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "manifold_block-r03",
+          "text_raw": "150",
+          "text_normalized": "150",
+          "text_class": "dimension",
+          "rotation_degrees": 0,
+          "bbox": [
+            153,
+            662,
+            203,
+            682
+          ],
+          "polygon": [
+            [
+              153.5,
+              662.5
+            ],
+            [
+              202.5,
+              662.5
+            ],
+            [
+              202.5,
+              681.5
+            ],
+            [
+              153.5,
+              681.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "sculta_dimension",
+          "sculta_text": "150.000 mm",
+          "view": "FRONT (X-Z)",
+          "expected_matched_ref": {
+            "id": "ref-046",
+            "text": "150",
+            "text_class": "dimension"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "manifold_block-r04",
+          "text_raw": "50",
+          "text_normalized": "50",
+          "text_class": "dimension",
+          "rotation_degrees": 0,
+          "bbox": [
+            353,
+            578,
+            386,
+            597
+          ],
+          "polygon": [
+            [
+              353.0,
+              578.0
+            ],
+            [
+              385.5,
+              578.0
+            ],
+            [
+              385.5,
+              597.0
+            ],
+            [
+              353.0,
+              597.0
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "sculta_dimension",
+          "sculta_text": "50.000 mm",
+          "view": "FRONT (X-Z)",
+          "expected_matched_ref": {
+            "id": "ref-047",
+            "text": "50",
+            "text_class": "dimension"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "manifold_block-r05",
+          "text_raw": "Ø 16",
+          "text_normalized": "Ø 16",
+          "text_class": "dimension",
+          "rotation_degrees": 0,
+          "bbox": [
+            962,
+            92,
+            1038,
+            118
+          ],
+          "polygon": [
+            [
+              962.0,
+              92.5
+            ],
+            [
+              1038.0,
+              92.5
+            ],
+            [
+              1038.0,
+              117.5
+            ],
+            [
+              962.0,
+              117.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-037",
+            "text": "Ø 16",
+            "text_class": "dimension"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "manifold_block-r06",
+          "text_raw": "± 0.25",
+          "text_normalized": "± 0.25",
+          "text_class": "tolerance",
+          "rotation_degrees": 0,
+          "bbox": [
+            948,
+            213,
+            1053,
+            237
+          ],
+          "polygon": [
+            [
+              948.0,
+              213.5
+            ],
+            [
+              1052.5,
+              213.5
+            ],
+            [
+              1052.5,
+              236.5
+            ],
+            [
+              948.0,
+              236.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-038",
+            "text": "± 0.25",
+            "text_class": "tolerance"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "manifold_block-r07",
+          "text_raw": "M16x2",
+          "text_normalized": "M16 × 2",
+          "text_class": "thread_callout",
+          "rotation_degrees": 0,
+          "bbox": [
+            946,
+            333,
+            1054,
+            357
+          ],
+          "polygon": [
+            [
+              946.5,
+              333.5
+            ],
+            [
+              1053.5,
+              333.5
+            ],
+            [
+              1053.5,
+              356.5
+            ],
+            [
+              946.5,
+              356.5
+            ]
+          ],
+          "domain_validation_score": 0.9,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-039",
+            "text": "M16 × 2",
+            "text_class": "thread_callout"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "manifold_block-r08",
+          "text_raw": "Ra 3.2",
+          "text_normalized": "RA 3.2",
+          "text_class": "surface_finish",
+          "rotation_degrees": 0,
+          "bbox": [
+            949,
+            453,
+            1051,
+            477
+          ],
+          "polygon": [
+            [
+              949.0,
+              453.5
+            ],
+            [
+              1051.0,
+              453.5
+            ],
+            [
+              1051.0,
+              476.5
+            ],
+            [
+              949.0,
+              476.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-040",
+            "text": "RA 3.2",
+            "text_class": "surface_finish"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "manifold_block-r09",
+          "text_raw": "Rz 12.5",
+          "text_normalized": "RZ 12.5",
+          "text_class": "surface_finish",
+          "rotation_degrees": 0,
+          "bbox": [
+            940,
+            573,
+            1061,
+            597
+          ],
+          "polygon": [
+            [
+              940.0,
+              573.5
+            ],
+            [
+              1060.5,
+              573.5
+            ],
+            [
+              1060.5,
+              596.5
+            ],
+            [
+              940.0,
+              596.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": null,
+          "expected_release_state": "released",
+          "expected_unmatched": true
+        },
+        {
+          "id": "manifold_block-r10",
+          "text_raw": "CLEAN INTERNAL PORTS",
+          "text_normalized": "CLEAN INTERNAL PORTS",
+          "text_class": "note",
+          "rotation_degrees": 0,
+          "bbox": [
+            844,
+            696,
+            1156,
+            714
+          ],
+          "polygon": [
+            [
+              844.0,
+              696.0
+            ],
+            [
+              1155.5,
+              696.0
+            ],
+            [
+              1155.5,
+              713.5
+            ],
+            [
+              844.0,
+              713.5
+            ]
+          ],
+          "domain_validation_score": 0.4,
+          "source": "overlay",
+          "degradation": "low_contrast",
+          "expected_matched_ref": {
+            "id": "ref-042",
+            "text": "CLEAN INTERNAL PORTS",
+            "text_class": "note"
+          },
+          "expected_release_state": "held",
+          "review_reason": "Notes have domain validation score 0.4, below the 0.6 release threshold."
+        },
+        {
+          "id": "manifold_block-r11",
+          "text_raw": "MANIFOLD-4001",
+          "text_normalized": "MANIFOLD-4001",
+          "text_class": "part_tag",
+          "rotation_degrees": 0,
+          "bbox": [
+            61,
+            826,
+            315,
+            848
+          ],
+          "polygon": [
+            [
+              61.0,
+              826.0
+            ],
+            [
+              314.5,
+              826.0
+            ],
+            [
+              314.5,
+              847.5
+            ],
+            [
+              61.0,
+              847.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-043",
+            "text": "MANIFOLD-4001",
+            "text_class": "part_tag"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "manifold_block-r12",
+          "text_raw": "REV D",
+          "text_normalized": "REV D",
+          "text_class": "revision",
+          "rotation_degrees": 0,
+          "bbox": [
+            424,
+            827,
+            516,
+            848
+          ],
+          "polygon": [
+            [
+              424.0,
+              827.0
+            ],
+            [
+              515.5,
+              827.0
+            ],
+            [
+              515.5,
+              847.5
+            ],
+            [
+              424.0,
+              847.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-044",
+            "text": "REV D",
+            "text_class": "revision"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "manifold_block-r13",
+          "text_raw": "SCALE 1:2",
+          "text_normalized": "SCALE 1:2",
+          "text_class": "sheet_metadata",
+          "rotation_degrees": 0,
+          "bbox": [
+            637,
+            826,
+            793,
+            848
+          ],
+          "polygon": [
+            [
+              637.0,
+              826.0
+            ],
+            [
+              792.5,
+              826.0
+            ],
+            [
+              792.5,
+              847.5
+            ],
+            [
+              637.0,
+              847.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-021",
+            "text": "SCALE 1:2",
+            "text_class": "sheet_metadata"
+          },
+          "expected_release_state": "released"
+        },
+        {
+          "id": "manifold_block-r14",
+          "text_raw": "SHEET 4 OF 4",
+          "text_normalized": "SHEET 4 OF 4",
+          "text_class": "sheet_metadata",
+          "rotation_degrees": 0,
+          "bbox": [
+            912,
+            826,
+            1122,
+            848
+          ],
+          "polygon": [
+            [
+              912.5,
+              826.0
+            ],
+            [
+              1121.5,
+              826.0
+            ],
+            [
+              1121.5,
+              847.5
+            ],
+            [
+              912.5,
+              847.5
+            ]
+          ],
+          "domain_validation_score": 0.97,
+          "source": "overlay",
+          "expected_matched_ref": {
+            "id": "ref-045",
+            "text": "SHEET 4 OF 4",
+            "text_class": "sheet_metadata"
+          },
+          "expected_release_state": "released"
+        }
+      ]
+    }
+  ]
+}

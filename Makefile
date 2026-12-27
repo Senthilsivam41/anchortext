@@ -1,4 +1,4 @@
-.PHONY: setup dev demo check
+.PHONY: setup dev demo check eval
 
 setup:
 	uv sync
@@ -11,3 +11,6 @@ demo:
 
 check:
 	uv run pytest -q
+
+eval:
+	uv run python eval/eval_samples.py --engine ground-truth

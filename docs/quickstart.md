@@ -22,4 +22,12 @@ uv sync --extra ocr
 
 `make demo` and `make check` run the test suite. Those tests do not call S3 or download a model.
 
+To score the committed Sculta drawings without S3 or PaddleOCR:
+
+```bash
+make eval
+```
+
+Live OCR and a running server are documented in [eval/README.md](../eval/README.md).
+
 Reference JSON is read from S3 at detect time. The process needs credentials that can `GetObject` the registered URI. See [configuration.md](configuration.md).

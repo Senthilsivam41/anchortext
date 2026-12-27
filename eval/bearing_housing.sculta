@@ -1,0 +1,13 @@
+# Bearing housing with mounting base, dimensions in mm
+units("mm")
+base_l = 140
+base_w = 60
+base_t = 12
+housing_d = 76
+housing_w = 44
+bore_d = 42
+center_z = 46
+housing = box(base_l, base_w, base_t, at=(0,0,base_t/2))
+  | add(cyl(housing_d/2, housing_w, segs=64, axis="y"), at=(0,0,center_z))
+  | cut(cyl(bore_d/2, base_w + 8, segs=64, axis="y"), at=(0,0,center_z))
+  | cut(cyl(5, base_t + 4), at=[(-55,0,base_t/2),(55,0,base_t/2)])

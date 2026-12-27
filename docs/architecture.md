@@ -81,7 +81,7 @@ flowchart LR
 
 ## Contract
 
-Implemented in `app/schemas.py` and `app/main.py`. API version is `/v1`.
+Implemented in `app/schemas.py` and `app/main.py`. API version is `/v1`. Offline Sculta drawings and the evaluation CLI are in [eval/README.md](../eval/README.md).
 
 - `POST /v1/detect` returns `work_level`, one `usage_charge`, `released` annotations, and `held` review tasks.
 - `POST /v1/match-config` and `GET /v1/match-config/{source_id}` register an `s3_json` source.
