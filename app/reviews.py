@@ -2,6 +2,7 @@
 
 import json
 import uuid
+from typing import get_args
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -101,27 +102,7 @@ def apply_corrections(
     return task_from_row(session, task)
 
 
-def held_annotations(session: Session, task_id: str) -> list[AnnotationRow]:
-    return list(
-        session.scalars(
-            select(AnnotationRow).where(
-                AnnotationRow.review_task_id == task_id,
-                AnnotationRow.release_state == "held",
-            )
-        ).all()
-    )
-
-
 def class_or_none(value: str | None) -> TextClass | None:
-    if value in {
-        "dimension",
-        "tolerance",
-        "thread_callout",
-        "surface_finish",
-        "part_tag",
-        "revision",
-        "sheet_metadata",
-        "note",
-    }:
+    if value in get_args(TextClass):
         return value  # type: ignore[return-value]
     return None

@@ -27,14 +27,6 @@ class RawRegion:
     rotation_degrees: float = 0.0
 
 
-class OcrEngine:
-    def detect(self, image: np.ndarray) -> list[RawRegion]:
-        raise NotImplementedError
-
-    def recognize(self, crop: np.ndarray) -> tuple[str, float]:
-        raise NotImplementedError
-
-
 def decode_image(data: bytes) -> np.ndarray:
     array = np.frombuffer(data, dtype=np.uint8)
     image = cv2.imdecode(array, cv2.IMREAD_COLOR)
@@ -118,7 +110,7 @@ def parse_recognition_result(result: object) -> tuple[str, float]:
     return best_text, best_score
 
 
-class PaddleOcrEngine(OcrEngine):
+class PaddleOcrEngine:
     """PP-OCRv6 small. HPI selects ONNX Runtime or OpenVINO on CPU."""
 
     def __init__(self) -> None:
@@ -265,7 +257,7 @@ def _rotations(crop: np.ndarray) -> list[tuple[float, np.ndarray]]:
     ]
 
 
-def recognize_ensemble(crop: np.ndarray, engine: OcrEngine) -> tuple[str, float, float]:
+def recognize_ensemble(crop: np.ndarray, engine) -> tuple[str, float, float]:
     best_text = ""
     best_score = -1.0
     best_angle = 0.0
@@ -285,11 +277,11 @@ def _shift(region: RawRegion, x: int, y: int) -> RawRegion:
     )
 
 
-def read_standard(image: np.ndarray, engine: OcrEngine) -> list[RawRegion]:
+def read_standard(image: np.ndarray, engine) -> list[RawRegion]:
     return engine.detect(image)
 
 
-def read_oriented(image: np.ndarray, engine: OcrEngine) -> list[RawRegion]:
+def read_oriented(image: np.ndarray, engine) -> list[RawRegion]:
     found: list[RawRegion] = []
     for x, y, tile in iter_tiles(image):
         for region in engine.detect(tile):
@@ -309,14 +301,14 @@ def read_oriented(image: np.ndarray, engine: OcrEngine) -> list[RawRegion]:
     return refined
 
 
-def recognize_image(image_bytes: bytes, engine: OcrEngine) -> tuple[np.ndarray, str, list[RawRegion]]:
+def recognize_image(image_bytes: bytes, engine) -> tuple[np.ndarray, str, list[RawRegion]]:
     """Decode and read an image. Safe to run off the event loop."""
     image = decode_image(image_bytes)
     work_level, regions = read_image(image, engine)
     return image, work_level, regions
 
 
-def read_image(image: np.ndarray, engine: OcrEngine) -> tuple[str, list[RawRegion]]:
+def read_image(image: np.ndarray, engine) -> tuple[str, list[RawRegion]]:
     height, width = image.shape[:2]
     if max(height, width) >= ORIENT_MIN_SIDE:
         return "oriented", read_oriented(image, engine)

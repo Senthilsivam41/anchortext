@@ -7,14 +7,14 @@ from fastapi.testclient import TestClient
 
 from app.normalize import normalize
 from eval.eval_samples import EVAL_DIR, build_test_client, run_eval
-from eval.scoring import UNMATCHED_PROBE, load_json
+from eval.scoring import UNMATCHED_PROBE
 
 EVAL = Path(__file__).resolve().parents[1] / "eval"
 
 
 def test_sample_set_covers_routing_classes_and_unmatched_probe():
-    ground_truth = load_json(EVAL / "ground_truth.json")
-    reference = load_json(EVAL / "reference_source.json")
+    ground_truth = json.loads((EVAL / "ground_truth.json").read_text())
+    reference = json.loads((EVAL / "reference_source.json").read_text())
     samples = ground_truth["samples"]
     assert len(samples) == 4
     assert sum(len(sample["regions"]) for sample in samples) == 57

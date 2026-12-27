@@ -2,55 +2,22 @@
 
 from __future__ import annotations
 
-import json
 from collections import defaultdict
-from pathlib import Path
-from typing import Any
+from typing import Any, get_args
+
+from app.detect import bbox_iou
+from app.schemas import TextClass
 
 UNMATCHED_PROBE = "RZ 12.5"
 IOU_THRESHOLD = 0.3
-TEXT_CLASSES = (
-    "dimension",
-    "tolerance",
-    "thread_callout",
-    "surface_finish",
-    "part_tag",
-    "revision",
-    "sheet_metadata",
-    "note",
-)
+TEXT_CLASSES = get_args(TextClass)
 
 
-def load_json(path: Path) -> Any:
-    return json.loads(path.read_text())
-
-
-def polygon_bbox(polygon: list[list[float]]) -> tuple[float, float, float, float]:
-    xs = [point[0] for point in polygon]
-    ys = [point[1] for point in polygon]
-    return min(xs), min(ys), max(xs), max(ys)
-
-
-def region_bbox(region: dict[str, Any]) -> tuple[float, float, float, float]:
-    if region.get("bbox"):
-        x1, y1, x2, y2 = region["bbox"]
-        return float(x1), float(y1), float(x2), float(y2)
-    return polygon_bbox(region["polygon"])
-
-
-def bbox_iou(
-    left: tuple[float, float, float, float],
-    right: tuple[float, float, float, float],
-) -> float:
-    ix1, iy1 = max(left[0], right[0]), max(left[1], right[1])
-    ix2, iy2 = min(left[2], right[2]), min(left[3], right[3])
-    inter = max(0.0, ix2 - ix1) * max(0.0, iy2 - iy1)
-    if inter == 0:
-        return 0.0
-    area_a = max(0.0, left[2] - left[0]) * max(0.0, left[3] - left[1])
-    area_b = max(0.0, right[2] - right[0]) * max(0.0, right[3] - right[1])
-    union = area_a + area_b - inter
-    return inter / union if union else 0.0
+def region_polygon(region: dict[str, Any]) -> list[list[float]]:
+    if region.get("polygon"):
+        return region["polygon"]
+    x1, y1, x2, y2 = region["bbox"]
+    return [[x1, y1], [x2, y1], [x2, y2], [x1, y2]]
 
 
 def flatten_detection(response: dict[str, Any]) -> list[dict[str, Any]]:
@@ -96,11 +63,11 @@ def match_regions(
     unused = set(range(len(detections)))
     pairs: list[tuple[dict[str, Any], dict[str, Any] | None, float]] = []
     for gt in ground_truth:
-        gt_box = region_bbox(gt)
+        gt_poly = region_polygon(gt)
         best_index = None
         best_iou = 0.0
         for index in unused:
-            iou = bbox_iou(gt_box, region_bbox(detections[index]))
+            iou = bbox_iou(gt_poly, region_polygon(detections[index]))
             if iou > best_iou:
                 best_iou = iou
                 best_index = index
@@ -185,8 +152,6 @@ def score_sample(sample: dict[str, Any], response: dict[str, Any]) -> dict[str, 
         expected_ref = gt.get("expected_matched_ref")
         match_total += 1
         if detection is None:
-            if expected_ref is None:
-                pass
             continue
         detection_hits += 1
         by_class[text_class]["detected"] += 1

@@ -44,7 +44,6 @@ class NormalizedText:
     text_normalized: str
     text_class: TextClass
     domain_validation_score: float
-    corrected: bool
 
 
 def apply_ocr_corrections(text: str) -> str:
@@ -81,27 +80,23 @@ def normalize(raw: str) -> NormalizedText:
             text_normalized=_present(corrected, corrected_class),
             text_class=corrected_class,
             domain_validation_score=0.9,
-            corrected=True,
         )
     if original_class:
         return NormalizedText(
             text_normalized=_present(original, original_class),
             text_class=original_class,
             domain_validation_score=0.97,
-            corrected=False,
         )
     if corrected_class:
         return NormalizedText(
             text_normalized=_present(corrected, corrected_class),
             text_class=corrected_class,
             domain_validation_score=0.9,
-            corrected=True,
         )
     return NormalizedText(
         text_normalized=corrected or original,
         text_class="note",
         domain_validation_score=0.4,
-        corrected=corrected != original,
     )
 
 

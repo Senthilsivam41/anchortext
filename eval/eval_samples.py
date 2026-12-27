@@ -17,14 +17,18 @@ import sys
 from pathlib import Path
 from typing import Any
 
+import httpx
+from fastapi.testclient import TestClient
+
 EVAL_DIR = Path(__file__).resolve().parent
 REPO_ROOT = EVAL_DIR.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+import app.main as main  # noqa: E402
 from app.detect import ORIENT_MIN_SIDE, RawRegion, decode_image, is_rotated  # noqa: E402
 from app.main import create_app  # noqa: E402
-from eval.scoring import format_summary, load_json, score_run  # noqa: E402
+from eval.scoring import format_summary, score_run  # noqa: E402
 
 DUMMY_SOURCE = "s3://anchortext-eval/reference_source.json"
 DEFAULT_API_KEY = "eval-key"
@@ -38,15 +42,11 @@ class _UnusedEngine:
         raise RuntimeError("ground-truth eval does not call the OCR engine")
 
 
-def _sha256(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
-
-
 def _index_samples(samples_dir: Path, ground_truth: dict[str, Any]) -> dict[str, dict[str, Any]]:
     indexed = {}
     for sample in ground_truth["samples"]:
         payload = (samples_dir / sample["image"]).read_bytes()
-        indexed[_sha256(payload)] = sample
+        indexed[hashlib.sha256(payload).hexdigest()] = sample
     return indexed
 
 
@@ -55,7 +55,7 @@ def ground_truth_recognizer(samples_dir: Path, ground_truth: dict[str, Any]):
 
     def recognize_image(image_bytes: bytes, _engine):
         image = decode_image(image_bytes)
-        sample = indexed.get(_sha256(image_bytes))
+        sample = indexed.get(hashlib.sha256(image_bytes).hexdigest())
         if sample is None:
             raise ValueError("image is not one of the committed Sculta samples")
         regions = [
@@ -77,22 +77,26 @@ def ground_truth_recognizer(samples_dir: Path, ground_truth: dict[str, Any]):
     return recognize_image
 
 
-def build_test_client(samples_dir: Path, work_dir: Path, api_key: str = DEFAULT_API_KEY):
-    from fastapi.testclient import TestClient
-
-    reference = load_json(samples_dir / "reference_source.json")
-    ground_truth = load_json(samples_dir / "ground_truth.json")
+def build_test_client(
+    samples_dir: Path,
+    work_dir: Path,
+    api_key: str = DEFAULT_API_KEY,
+    engine: str = "ground-truth",
+):
+    if engine not in {"ground-truth", "paddle"}:
+        raise ValueError(f"unknown engine: {engine}")
+    reference = json.loads((samples_dir / "reference_source.json").read_text())
+    ground_truth = json.loads((samples_dir / "ground_truth.json").read_text())
     work_dir.mkdir(parents=True, exist_ok=True)
     app = create_app(
         database_url=f"sqlite:///{work_dir / 'eval.db'}",
         api_key=api_key,
-        ocr_engine=_UnusedEngine(),
+        ocr_engine=_UnusedEngine() if engine == "ground-truth" else None,
         reference_loader=lambda _uri: reference,
         image_dir=work_dir / "images",
     )
-    import app.main as main
-
-    main.recognize_image = ground_truth_recognizer(samples_dir, ground_truth)
+    if engine == "ground-truth":
+        main.recognize_image = ground_truth_recognizer(samples_dir, ground_truth)
     client = TestClient(app)
     client.headers["X-API-Key"] = api_key
     return client, app
@@ -122,26 +126,9 @@ def _run_testclient(
     engine: str,
     api_key: str,
 ) -> dict[str, dict[str, Any]]:
-    if engine == "ground-truth":
-        client, _app = build_test_client(samples_dir, work_dir, api_key=api_key)
-    elif engine == "paddle":
-        from fastapi.testclient import TestClient
-
-        reference = load_json(samples_dir / "reference_source.json")
-        work_dir.mkdir(parents=True, exist_ok=True)
-        app = create_app(
-            database_url=f"sqlite:///{work_dir / 'eval.db'}",
-            api_key=api_key,
-            reference_loader=lambda _uri: reference,
-            image_dir=work_dir / "images",
-        )
-        client = TestClient(app)
-        client.headers["X-API-Key"] = api_key
-    else:
-        raise ValueError(f"unknown engine: {engine}")
-
+    client, _app = build_test_client(samples_dir, work_dir, api_key=api_key, engine=engine)
     source_id = _register_source(client.post, DUMMY_SOURCE)
-    ground_truth = load_json(samples_dir / "ground_truth.json")
+    ground_truth = json.loads((samples_dir / "ground_truth.json").read_text())
     detections = {}
     for sample in ground_truth["samples"]:
         detections[sample["image"]] = _detect_with_client(
@@ -157,8 +144,6 @@ def _run_http(
     source_location: str | None,
     source_id: str | None,
 ) -> dict[str, dict[str, Any]]:
-    import httpx
-
     headers = {"X-API-Key": api_key}
     with httpx.Client(base_url=base_url.rstrip("/"), headers=headers, timeout=120.0) as client:
         if source_id is None:
@@ -168,7 +153,7 @@ def _run_http(
                     "Upload reference_source.json to that URI first."
                 )
             source_id = _register_source(client.post, source_location)
-        ground_truth = load_json(samples_dir / "ground_truth.json")
+        ground_truth = json.loads((samples_dir / "ground_truth.json").read_text())
         detections = {}
         for sample in ground_truth["samples"]:
             detections[sample["image"]] = _detect_with_client(
@@ -189,8 +174,8 @@ def run_eval(
     source_id: str | None = None,
 ) -> dict[str, Any]:
     samples_dir = Path(samples_dir)
-    ground_truth = load_json(samples_dir / "ground_truth.json")
-    reference = load_json(samples_dir / "reference_source.json")
+    ground_truth = json.loads((samples_dir / "ground_truth.json").read_text())
+    reference = json.loads((samples_dir / "reference_source.json").read_text())
     api_key = api_key or os.environ.get("ANCHORTEXT_API_KEY") or DEFAULT_API_KEY
     if base_url:
         detections = _run_http(base_url, samples_dir, api_key, source_location, source_id)
@@ -213,7 +198,7 @@ def run_eval(
     return report
 
 
-def main(argv: list[str] | None = None) -> int:
+def main_cli(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--samples-dir", type=Path, default=EVAL_DIR)
     parser.add_argument("--base-url", help="Score a running AnchorText server, e.g. http://127.0.0.1:8000")
@@ -244,4 +229,4 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main_cli())

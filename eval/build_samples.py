@@ -10,6 +10,7 @@ import json
 import math
 import re
 import subprocess
+import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -17,6 +18,11 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent
+REPO_ROOT = ROOT.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from app.normalize import normalize
 SS = 2  # supersampling
 INK = (15, 23, 42)
 BLUE = (29, 78, 160)
@@ -86,41 +92,6 @@ SAMPLES = [
     ),
 ]
 
-PATTERNS = [
-    ("sheet_metadata", r"^(?:SCALE\s+\d+\s*:\s*\d+|SHEET\s+\d+\s+OF\s+\d+)$", re.I),
-    ("revision", r"^REV\s+[A-Z0-9]+$", re.I),
-    ("surface_finish", r"^(?:Ra|Rz)\s*\d+(?:\.\d+)?$", re.I),
-    ("thread_callout", r"^(?:M\d+(?:\.\d+)?(?:\s*×\s*\d+(?:\.\d+)?)?|\d+/\d+-\d+\s+UNC)$", re.I),
-    ("tolerance", r"^(?:±\s*\d+(?:\.\d+)?|\+\d+(?:\.\d+)?/-\d+(?:\.\d+)?|[HhGg]\d{1,2})$", 0),
-    ("dimension", r"^(?:[Øø⌀R]\s*)?\d+(?:\.\d+)?$", re.I),
-    ("part_tag", r"^[A-Z]{1,12}-\d+[A-Z0-9]*$", re.I),
-]
-
-
-def normalize(raw: str) -> tuple[str, str, float]:
-    """Mirror AnchorText app/normalize.py so this generator runs standalone."""
-    original = raw.strip()
-    c = re.sub(r"(?<=\d)[Oo](?=\s|[xX×]|$)", "0", original)
-    c = re.sub(r"(?<=[A-Za-z])[Oo](?=\d)", "0", c)
-    c = re.sub(r"(?<=\d)\s*[xX]\s*(?=\d)", " × ", c)
-    c = re.sub(r"\s+", " ", c).strip()
-
-    def classify(t):
-        return next((k for k, p, f in PATTERNS if re.match(p, t, f)), None)
-
-    def present(t, k):
-        return t.upper() if k in {"revision", "surface_finish", "sheet_metadata", "part_tag"} else t
-
-    oc, cc = classify(original), classify(c)
-    if cc and c != original:
-        return present(c, cc), cc, 0.9
-    if oc:
-        return present(original, oc), oc, 0.97
-    if cc:
-        return present(c, cc), cc, 0.9
-    return c or original, "note", 0.4
-
-
 def tag(e):
     return e.tag.split("}")[-1]
 
@@ -185,7 +156,8 @@ class Sheet:
         self.d.polygon([self.p(*q) for q in pts], fill=BLUE)
 
     def text(self, raw, expected, cx, cy, angle=0, size=27, source="overlay", color=INK, extra=None):
-        normalized, cls, validation = normalize(raw)
+        result = normalize(raw)
+        normalized, cls, validation = result.text_normalized, result.text_class, result.domain_validation_score
         assert cls == expected, (raw, cls, expected)
         font = ImageFont.truetype(self.font, round(size * self.k))
         b = font.getbbox(raw, anchor="ls")
@@ -347,10 +319,14 @@ def build():
                         if tag(t) == "text":
                             texts.append((f'{float("".join(t.itertext()).split()[0]):g}', "dimension"))
         for raw, cls in texts:
-            n, actual, _ = normalize(raw)
-            assert actual == cls
-            if n != unmatched and n not in references:
-                references[n] = dict(id=f"ref-{len(references) + 1:03d}", text=n, text_class=cls)
+            result = normalize(raw)
+            assert result.text_class == cls
+            if result.text_normalized != unmatched and result.text_normalized not in references:
+                references[result.text_normalized] = dict(
+                    id=f"ref-{len(references) + 1:03d}",
+                    text=result.text_normalized,
+                    text_class=cls,
+                )
 
     output = []
     for s in SAMPLES:
@@ -417,7 +393,16 @@ def build():
         print(f'{s["image"]}: {im.width}x{im.height}, {len(sheet.regions)} regions')
 
     classes = {r["text_class"] for s in output for r in s["regions"]}
-    assert classes == {p[0] for p in PATTERNS} | {"note"}
+    assert classes == {
+        "dimension",
+        "tolerance",
+        "thread_callout",
+        "surface_finish",
+        "part_tag",
+        "revision",
+        "sheet_metadata",
+        "note",
+    }
     (ROOT / "reference_source.json").write_text(json.dumps(list(references.values()), indent=2, ensure_ascii=False) + "\n")
     gt = dict(
         schema_version=1,

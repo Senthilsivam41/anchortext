@@ -9,16 +9,7 @@ from app.db import UsageChargeRow, utcnow
 from app.schemas import UsageCharge
 
 
-class ChargeAlreadyRecorded(Exception):
-    pass
-
-
 def record_charge(session: Session, detection_id: str, caller_id: str, work_level: str) -> UsageChargeRow:
-    existing = session.scalar(
-        select(UsageChargeRow).where(UsageChargeRow.detection_id == detection_id)
-    )
-    if existing is not None:
-        raise ChargeAlreadyRecorded(detection_id)
     row = UsageChargeRow(
         id=str(uuid.uuid4()),
         detection_id=detection_id,
@@ -30,10 +21,8 @@ def record_charge(session: Session, detection_id: str, caller_id: str, work_leve
     return row
 
 
-def charge_count(session: Session, detection_id: str | None = None) -> int:
+def charge_count(session: Session) -> int:
     stmt = select(func.count()).select_from(UsageChargeRow)
-    if detection_id is not None:
-        stmt = stmt.where(UsageChargeRow.detection_id == detection_id)
     return int(session.scalar(stmt) or 0)
 
 

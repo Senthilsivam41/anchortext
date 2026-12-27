@@ -9,8 +9,7 @@ dev:
 demo:
 	uv run pytest -q
 
-check:
-	uv run pytest -q
+check: demo
 
 eval:
 	uv run python eval/eval_samples.py --engine ground-truth
