@@ -16,7 +16,6 @@ from app.reviews import annotation_from_row, new_review_task, task_from_row
 from app.schemas import DetectionResponse
 
 logger = logging.getLogger("anchortext")
-source_not_found_count = 0
 
 
 class SourceNotFound(Exception):
@@ -24,8 +23,6 @@ class SourceNotFound(Exception):
 
 
 def note_source_not_found(source_id: str) -> None:
-    global source_not_found_count
-    source_not_found_count += 1
     logger.warning("source_id invalid: %s", source_id)
 
 

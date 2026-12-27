@@ -114,7 +114,3 @@ def make_engine(database_url: str):
 
 def make_session_factory(engine):
     return sessionmaker(bind=engine, expire_on_commit=False)
-
-
-def init_db(engine) -> None:
-    Base.metadata.create_all(engine)
